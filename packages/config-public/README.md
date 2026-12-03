@@ -2,10 +2,6 @@
 
 Nav's shared browser support targets for **public-facing sites** (nav.no and other services used by citizens, employers and partners), as code: a [browserslist shareable config](https://github.com/browserslist/browserslist#shareable-configs) plus helpers for the most popular bundlers.
 
-> **Scope:** this floor is for user-facing Nav sites, where we don't control the visitor's browser. It is **not** meant for internal or caseworker-facing apps (saksbehandlerflater) — those run on managed devices and can target a different (newer) floor.
-
-> **Status: 0.x — floors are provisional.** They operationalize the design system's (Aksel's) CSS requirements today and will be validated against nav.no analytics before 1.0. Expect deliberate, changelogged floor bumps; see [versioning](#versioning-and-floor-changes).
-
 ## Supported browsers
 
 <!-- BEGIN generated-support-table -->
@@ -20,21 +16,18 @@ Nav's shared browser support targets for **public-facing sites** (nav.no and oth
 | Samsung Internet | 21 | 2023-05 | ≈ Chromium 108 |
 <!-- END generated-support-table -->
 
-## Why this floor
+## About the current spec
 
 - **Basis:** the minimum browser versions required by [Aksel's](https://aksel.nav.no) CSS (`:has()`, container queries, dynamic viewport units). If the design system's styles don't render, nothing else about a page matters — so the design system's requirements set the floor for everyone building on it.
-- It turns Nav's prose policy — [Hvilke nettlesere, enheter og hjelpemidler støtter vi?](https://aksel.nav.no/god-praksis/artikler/nettleserstotte) (support browsers used by more than 2 % of our users, no Internet Explorer, ~70 % mobile traffic) — into pinned, machine-readable versions for the first time.
-- **Why pinned versions** instead of `"last 2 versions"`, usage percentages, or `baseline widely available`: pinned floors resolve identically on every machine and every day, give lint tooling an exact contract, produce reviewable diffs when the floor moves, and are immune to the class of bugs where stale caniuse data silently changes what a dynamic query resolves to ([vercel/next.js#92091](https://github.com/vercel/next.js/issues/92091)).
+- **Why pinned versions** instead of `"last 2 versions"`, usage percentages, or `baseline widely available`: pinned floors resolve identically on every machine, whereas caniuse data can silently change what a dynamic query resolves to ([vercel/next.js#92091](https://github.com/vercel/next.js/issues/92091)).
 
-Your bundler *lowers syntax* to this floor — it does **not** polyfill runtime APIs. `Array.prototype.toSorted`, `Set.prototype.union`, `URLPattern` and friends need a polyfill or a feature check if the floor doesn't cover them. (Companion lint rules that flag exactly this are in progress in the [experimental lint plugin](../lint-plugin-experimental/README.md); `eslint-plugin-compat` works with this config today.)
+Your bundler *lowers syntax* to this floor — it does **not** polyfill runtime APIs. `Array.prototype.toSorted`, `Set.prototype.union`, `URLPattern` and friends need a polyfill or a feature check if the floor doesn't cover them.
 
 ## Install
 
 ```sh
-npm install --save-dev @navikt/browserslist-config-public
+pnpm add -D @navikt/browserslist-config-public
 ```
-
-(or `pnpm add -D` / `yarn add -D` / `bun add -d`.)
 
 ## Usage
 
